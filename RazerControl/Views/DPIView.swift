@@ -1,6 +1,9 @@
 import SwiftUI
 
 private let dpiPresets = [400, 800, 1600, 3200]
+private let dpiStep    = 50
+private let dpiMin     = 100
+private let dpiMax     = 20000
 
 struct DPIView: View {
     @Environment(DeviceController.self) private var controller
@@ -9,28 +12,42 @@ struct DPIView: View {
         @Bindable var c = controller
         VStack(alignment: .leading, spacing: 8) {
 
-            // Label + live readout
-            HStack(alignment: .firstTextBaseline) {
+            // DPI value + fine-step buttons
+            HStack(alignment: .center) {
                 Text("DPI")
                     .font(.subheadline)
                     .fontWeight(.medium)
+                    .foregroundStyle(.secondary)
+
                 Spacer()
+
+                // − step button
+                stepButton(symbol: "minus") {
+                    c.dpi = max(dpiMin, c.dpi - dpiStep)
+                    controller.applyDPI()
+                }
+
                 Text("\(c.dpi)")
-                    .font(.title3)
+                    .font(.subheadline)
                     .fontWeight(.semibold)
                     .monospacedDigit()
+                    .frame(minWidth: 44, alignment: .center)
                     .contentTransition(.numericText())
+
+                // + step button
+                stepButton(symbol: "plus") {
+                    c.dpi = min(dpiMax, c.dpi + dpiStep)
+                    controller.applyDPI()
+                }
             }
 
-            // Custom segment row.
-            // Picker(.segmented) renders as a floating checkmark in MenuBarExtra
-            // popovers on macOS 26 — using explicit Button styling instead.
+            // Preset segment row
             HStack(spacing: 0) {
                 ForEach(Array(dpiPresets.enumerated()), id: \.element) { index, preset in
                     let isActive = c.dpi == preset
-                    let label = preset < 1000 ? "\(preset)" : "\(preset / 1000)K"
-                    let isFirst = index == 0
-                    let isLast  = index == dpiPresets.count - 1
+                    let label    = preset < 1000 ? "\(preset)" : "\(preset / 1000)K"
+                    let isFirst  = index == 0
+                    let isLast   = index == dpiPresets.count - 1
 
                     Button {
                         c.dpi = preset
@@ -40,23 +57,17 @@ struct DPIView: View {
                             .font(.callout)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 4)
-                            .background(
-                                isActive
-                                    ? Color.accentColor
-                                    : Color.primary.opacity(0.08)
-                            )
+                            .background(isActive ? Color.accentColor : Color.primary.opacity(0.07))
                             .foregroundStyle(isActive ? Color.white : Color.primary)
-                            // Left/right border separators between segments
                             .overlay(alignment: .trailing) {
                                 if !isLast {
                                     Rectangle()
-                                        .fill(Color.primary.opacity(0.15))
+                                        .fill(Color.primary.opacity(0.12))
                                         .frame(width: 0.5)
                                 }
                             }
                     }
                     .buttonStyle(.plain)
-                    // Clip each button to its corner of the rounded rect
                     .clipShape(
                         UnevenRoundedRectangle(
                             topLeadingRadius:     isFirst ? 6 : 0,
@@ -69,24 +80,23 @@ struct DPIView: View {
             }
             .overlay(
                 RoundedRectangle(cornerRadius: 6)
-                    .stroke(Color.primary.opacity(0.15), lineWidth: 0.5)
+                    .stroke(Color.primary.opacity(0.12), lineWidth: 0.5)
             )
-
-            // Slider for fine-grained control between presets
-            Slider(
-                value: Binding(
-                    get: { Double(c.dpi) },
-                    set: { c.dpi = Int($0) }
-                ),
-                in: 100...20000,
-                step: 50,
-                onEditingChanged: { editing in
-                    if !editing { controller.applyDPI() }
-                }
-            )
-            .tint(.accentColor)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
+    }
+
+    private func stepButton(symbol: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.caption)
+                .fontWeight(.medium)
+                .frame(width: 22, height: 22)
+                .background(Color.primary.opacity(0.07))
+                .clipShape(Circle())
+                .foregroundStyle(.primary)
+        }
+        .buttonStyle(.plain)
     }
 }
