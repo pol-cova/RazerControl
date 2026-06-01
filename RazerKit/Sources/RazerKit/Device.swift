@@ -15,6 +15,15 @@ public enum RGBZone: UInt8 {
     case logo   = 0x04
 }
 
+/// A lighting effect for one RGB zone. Static and breathing carry a color;
+/// spectrum (rainbow cycle) and off are animated/handled by firmware.
+public enum LightingEffect: Equatable {
+    case off
+    case `static`(r: UInt8, g: UInt8, b: UInt8)
+    case breathing(r: UInt8, g: UInt8, b: UInt8)
+    case spectrum
+}
+
 public final class Device {
     // The manager MUST be kept alive as long as we use the device.
     // Releasing the manager while the device is still open can invalidate

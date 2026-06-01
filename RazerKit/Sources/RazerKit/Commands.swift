@@ -40,35 +40,56 @@ public extension Device {
         return r
     }
 
-    /// Builds a static-color report for one LED zone.
+    /// Builds an extended-matrix lighting effect report for one LED zone.
     ///
-    /// Verified against openrazer razerchromacommon.c:
-    /// `razer_chroma_extended_matrix_effect_static` — the command used by
-    /// USB_DEVICE_ID_RAZER_DEATHADDER_V2 for both scroll and logo zones.
-    ///
-    /// Reference bytes (logo red 0xFF0000):
-    ///   status=00 txID=3f dataSize=09 class=0f id=02
-    ///   args: 01 04 01 00 00 01 FF 00 00
-    ///          ↑  ↑  ↑  ↑  ↑  ↑  ↑  ↑  ↑
-    ///         VS LED eff  -  -  1  R  G  B
+    /// Verified against openrazer razerchromacommon.c (extended matrix family,
+    /// class 0x0F / id 0x02) used by USB_DEVICE_ID_RAZER_DEATHADDER_V2:
+    ///   none      → effect 0x00, size 0x06
+    ///   static    → effect 0x01, size 0x09, args[5]=01, rgb at 6..8
+    ///   breathing → effect 0x02, size 0x09, args[3]=01 args[5]=01, rgb at 6..8
+    ///   spectrum  → effect 0x03, size 0x06
+    static func effectReport(_ effect: LightingEffect, zone: RGBZone) -> Report {
+        var r = Report()
+        r.commandClass = 0x0F
+        r.commandID    = 0x02
+        r.arguments[0] = 0x01           // VARSTORE
+        r.arguments[1] = zone.rawValue  // 0x01 = SCROLL_WHEEL_LED, 0x04 = LOGO_LED
+
+        switch effect {
+        case .off:
+            r.dataSize     = 0x06
+            r.arguments[2] = 0x00
+
+        case .static(let red, let green, let blue):
+            r.dataSize     = 0x09
+            r.arguments[2] = 0x01
+            r.arguments[5] = 0x01
+            r.arguments[6] = red
+            r.arguments[7] = green
+            r.arguments[8] = blue
+
+        case .breathing(let red, let green, let blue):
+            r.dataSize     = 0x09
+            r.arguments[2] = 0x02
+            r.arguments[3] = 0x01
+            r.arguments[5] = 0x01
+            r.arguments[6] = red
+            r.arguments[7] = green
+            r.arguments[8] = blue
+
+        case .spectrum:
+            r.dataSize     = 0x06
+            r.arguments[2] = 0x03
+        }
+        return r
+    }
+
+    /// Convenience: builds a static-color report (delegates to effectReport).
     static func staticColorReport(
         _ color: (r: UInt8, g: UInt8, b: UInt8),
         zone: RGBZone
     ) -> Report {
-        var r = Report()
-        r.commandClass = 0x0F
-        r.commandID    = 0x02
-        r.dataSize     = 0x09
-        r.arguments[0] = 0x01          // VARSTORE
-        r.arguments[1] = zone.rawValue // 0x01 = SCROLL_WHEEL_LED, 0x04 = LOGO_LED
-        r.arguments[2] = 0x01          // effect = static
-        r.arguments[3] = 0x00          // padding
-        r.arguments[4] = 0x00          // padding
-        r.arguments[5] = 0x01          // fixed (openrazer sets this to 0x01)
-        r.arguments[6] = color.r
-        r.arguments[7] = color.g
-        r.arguments[8] = color.b
-        return r
+        effectReport(.static(r: color.r, g: color.g, b: color.b), zone: zone)
     }
 }
 
@@ -95,5 +116,10 @@ public extension Device {
     /// Fire-and-forget — no response read required for lighting commands.
     func setStaticColor(_ color: (r: UInt8, g: UInt8, b: UInt8), zone: RGBZone) throws {
         try send(Device.staticColorReport(color, zone: zone))
+    }
+
+    /// Set any lighting effect on a zone. Fire-and-forget.
+    func setEffect(_ effect: LightingEffect, zone: RGBZone) throws {
+        try send(Device.effectReport(effect, zone: zone))
     }
 }

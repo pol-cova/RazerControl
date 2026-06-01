@@ -100,4 +100,44 @@ import Testing
         #expect(buf[15] == 0xFF)
         #expect(buf[16] == 0xFF)
     }
+
+    // MARK: — Effects (extended matrix family, class 0x0F / id 0x02)
+
+    @Test("effectReport .static matches staticColorReport bytes")
+    func effectStaticMatchesStatic() {
+        let a = Device.effectReport(.static(r: 1, g: 2, b: 3), zone: .logo).bytes
+        let b = Device.staticColorReport((r: 1, g: 2, b: 3), zone: .logo).bytes
+        #expect(a == b)
+    }
+
+    @Test("effectReport .spectrum → effect 0x03, dataSize 0x06")
+    func effectSpectrum() {
+        let buf = Device.effectReport(.spectrum, zone: .logo).bytes
+        #expect(buf[6]  == 0x0F)   // class
+        #expect(buf[7]  == 0x02)   // id
+        #expect(buf[5]  == 0x06)   // dataSize
+        #expect(buf[8]  == 0x01)   // VARSTORE
+        #expect(buf[9]  == 0x04)   // LOGO_LED
+        #expect(buf[10] == 0x03)   // effect = spectrum
+    }
+
+    @Test("effectReport .breathing → effect 0x02 with rgb")
+    func effectBreathing() {
+        let buf = Device.effectReport(.breathing(r: 0xAA, g: 0xBB, b: 0xCC), zone: .scroll).bytes
+        #expect(buf[5]  == 0x09)   // dataSize
+        #expect(buf[9]  == 0x01)   // SCROLL_WHEEL_LED
+        #expect(buf[10] == 0x02)   // effect = breathing
+        #expect(buf[11] == 0x01)   // args[3] = 0x01
+        #expect(buf[13] == 0x01)   // args[5] = 0x01
+        #expect(buf[14] == 0xAA)   // r
+        #expect(buf[15] == 0xBB)   // g
+        #expect(buf[16] == 0xCC)   // b
+    }
+
+    @Test("effectReport .off → effect 0x00, dataSize 0x06")
+    func effectOff() {
+        let buf = Device.effectReport(.off, zone: .logo).bytes
+        #expect(buf[5]  == 0x06)   // dataSize
+        #expect(buf[10] == 0x00)   // effect = none
+    }
 }
