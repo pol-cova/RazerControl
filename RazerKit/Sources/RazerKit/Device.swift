@@ -16,13 +16,17 @@ public enum RGBZone: UInt8 {
 }
 
 public final class Device {
+    // The manager MUST be kept alive as long as we use the device.
+    // Releasing the manager while the device is still open can invalidate
+    // the HID connection and cause IOHIDDeviceSetReport to fail silently.
+    private var hidManager: IOHIDManager?
     private var hidDevice: IOHIDDevice?
 
     public init() {}
 
     public func connect() throws {
         // IOHIDDeviceOpen for mouse/keyboard devices requires Input Monitoring permission.
-        // This triggers the system permission dialog if the user hasn't decided yet.
+        // This triggers the system permission dialog if not yet decided.
         // If denied, TCC blocks IOHIDDeviceOpen silently — surface a useful error instead.
         let access = IOHIDCheckAccess(kIOHIDRequestTypeListenEvent)
         if access == kIOHIDAccessTypeUnknown {
@@ -51,13 +55,19 @@ public final class Device {
         guard IOHIDDeviceOpen(device, IOOptionBits(kIOHIDOptionsTypeNone)) == kIOReturnSuccess
         else { throw DeviceError.openFailed }
 
+        hidManager = manager   // retained — must outlive hidDevice usage
         hidDevice = device
     }
 
     public func disconnect() {
-        guard let device = hidDevice else { return }
-        IOHIDDeviceClose(device, IOOptionBits(kIOHIDOptionsTypeNone))
-        hidDevice = nil
+        if let device = hidDevice {
+            IOHIDDeviceClose(device, IOOptionBits(kIOHIDOptionsTypeNone))
+            hidDevice = nil
+        }
+        if let manager = hidManager {
+            IOHIDManagerClose(manager, IOOptionBits(kIOHIDOptionsTypeNone))
+            hidManager = nil
+        }
     }
 
     /// Sends a feature report to the device.
@@ -65,7 +75,10 @@ public final class Device {
         guard let device = hidDevice else { throw DeviceError.notFound }
         var buf = report.bytes
         let result = IOHIDDeviceSetReport(device, kIOHIDReportTypeFeature, 0, &buf, buf.count)
-        guard result == kIOReturnSuccess else { throw DeviceError.sendFailed }
+        guard result == kIOReturnSuccess else {
+            print("RazerKit: IOHIDDeviceSetReport returned 0x\(String(UInt32(bitPattern: result), radix: 16))")
+            throw DeviceError.sendFailed
+        }
     }
 
     /// Sends a feature report, waits 300ms for the device to process it, then reads the response.
@@ -77,7 +90,10 @@ public final class Device {
         var response = [UInt8](repeating: 0, count: 90)
         var responseLen = CFIndex(90)
         let result = IOHIDDeviceGetReport(device, kIOHIDReportTypeFeature, 0, &response, &responseLen)
-        guard result == kIOReturnSuccess else { throw DeviceError.receiveFailed }
+        guard result == kIOReturnSuccess else {
+            print("RazerKit: IOHIDDeviceGetReport returned 0x\(String(UInt32(bitPattern: result), radix: 16))")
+            throw DeviceError.receiveFailed
+        }
         return response
     }
 }
