@@ -6,65 +6,50 @@ struct LightingView: View {
 
     var body: some View {
         @Bindable var c = controller
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Lighting")
-                .font(.subheadline)
-                .fontWeight(.medium)
+        VStack(alignment: .leading, spacing: 10) {
+            SectionHeader(title: "Lighting", systemImage: "paintpalette")
 
             HStack(spacing: 8) {
-                colorCard(label: "Logo",   color: $c.logoColor,   zone: .logo)
-                colorCard(label: "Scroll", color: $c.scrollColor, zone: .scroll)
+                zoneCard("Logo", color: $c.logoColor, zone: .logo)
+                zoneCard("Scroll Wheel", color: $c.scrollColor, zone: .scroll)
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
+        .padding(.horizontal, UI.hPad)
+        .padding(.vertical, UI.vPad)
     }
 
-    private func colorCard(
-        label: String,
+    private func zoneCard(
+        _ label: String,
         color: Binding<Color>,
         zone: RGBZone
     ) -> some View {
-        ZStack(alignment: .topLeading) {
-
-            // ── Decorative layer (non-interactive) ──────────────────────
-            RoundedRectangle(cornerRadius: 8)
-                .fill(color.wrappedValue.opacity(0.18))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8)
-                        .stroke(color.wrappedValue.opacity(0.4), lineWidth: 1)
-                )
-                .allowsHitTesting(false)
-
-            // Zone label + large color preview circle
-            VStack(alignment: .leading, spacing: 6) {
-                Text(label)
-                    .font(.caption)
-                    .fontWeight(.medium)
-                    .foregroundStyle(.secondary)
-
-                Circle()
-                    .fill(color.wrappedValue)
-                    .frame(width: 28, height: 28)
-                    .shadow(color: color.wrappedValue.opacity(0.5), radius: 3, y: 1)
-                    .overlay(Circle().stroke(Color.white.opacity(0.15), lineWidth: 1))
+        VStack(spacing: 8) {
+            // Large preview swatch that doubles as the color picker
+            ColorPicker(selection: color, supportsOpacity: false) {
+                EmptyView()
             }
-            .padding(10)
-            .allowsHitTesting(false)
+            .labelsHidden()
+            .scaleEffect(1.6)
+            .frame(height: 30)
+            .onChange(of: color.wrappedValue) { _, _ in
+                controller.applyColor(zone: zone)
+            }
 
-            // ── Invisible full-card ColorPicker trigger ──────────────────
-            // The well button is overlaid across the entire card area with
-            // near-zero opacity so the card itself IS the color picker tap target.
-            ColorPicker("", selection: color, supportsOpacity: false)
-                .labelsHidden()
-                .opacity(0.011)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .contentShape(Rectangle())
-                .onChange(of: color.wrappedValue) { _, _ in
-                    controller.applyColor(zone: zone)
-                }
+            Text(label)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
         }
-        .frame(height: 74)
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 12)
+        .background(
+            RoundedRectangle(cornerRadius: UI.corner)
+                .fill(color.wrappedValue.opacity(0.15))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: UI.corner)
+                .stroke(color.wrappedValue.opacity(0.35), lineWidth: 1)
+        )
     }
 }

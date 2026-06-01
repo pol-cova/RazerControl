@@ -1,62 +1,96 @@
 import AppKit
 import CoreGraphics
 
+/// An action a remapped mouse button can perform.
+enum MouseAction: String, CaseIterable, Identifiable, Codable {
+    case passthrough      // leave the button's normal behavior alone
+    case leftClick
+    case rightClick
+    case middleClick
+    case copy             // ⌘C
+    case paste            // ⌘V
+    case missionControl   // ⌃↑
+    case disabled         // swallow the press, do nothing
+
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .passthrough:    return "Default"
+        case .leftClick:      return "Left Click"
+        case .rightClick:     return "Right Click"
+        case .middleClick:    return "Middle Click"
+        case .copy:           return "Copy (⌘C)"
+        case .paste:          return "Paste (⌘V)"
+        case .missionControl: return "Mission Control"
+        case .disabled:       return "Disabled"
+        }
+    }
+}
+
 /// Remaps extra mouse buttons in software using a CGEventTap.
 ///
-/// This is independent of the Razer HID protocol — it intercepts the
-/// button events macOS receives and rewrites them. Works for any mouse,
-/// only while the app is running, and requires Accessibility permission
-/// (to suppress and synthesize events).
+/// Independent of the Razer HID protocol — it intercepts the button events
+/// macOS receives and rewrites them. Works for any mouse, only while the app
+/// runs, and requires Accessibility permission (to suppress/synthesize events).
+///
+/// Button numbers (confirmed on DeathAdder V2):
+///   #4 = side button near the wheel (forward)
+///   #3 = side button near the back
 @Observable
 final class ButtonMapper {
 
-    /// Whether the event tap is currently installed and active.
     private(set) var isRunning = false
-
-    /// Accessibility permission status (required to modify events).
     private(set) var accessibilityGranted = false
 
-    /// Live debug readout: the CGEvent buttonNumber of the last "other" button pressed.
-    /// Used during bring-up to learn which numbers the physical side buttons map to.
+    /// Live debug readout: buttonNumber of the last "other" button pressed.
     var lastButtonNumber: Int?
 
-    // Stored outside actor isolation so the C event-tap callback can touch them.
+    var forwardAction: MouseAction = .passthrough {
+        didSet { forwardRaw = forwardAction; save() }
+    }
+    var backAction: MouseAction = .passthrough {
+        didSet { backRaw = backAction; save() }
+    }
+
+    // Nonisolated snapshots so the C event-tap callback can read without
+    // crossing actor isolation.
+    nonisolated(unsafe) private var forwardRaw: MouseAction = .passthrough
+    nonisolated(unsafe) private var backRaw: MouseAction = .passthrough
     nonisolated(unsafe) private var eventTap: CFMachPort?
     nonisolated(unsafe) private var runLoopSource: CFRunLoopSource?
 
+    private let eventSource = CGEventSource(stateID: .hidSystemState)
+
     init() {
         accessibilityGranted = AXIsProcessTrusted()
+        load()
     }
 
-    /// Re-check Accessibility status (call when the popover appears).
+    // MARK: — Permission
+
     func refreshAccessibility() {
         accessibilityGranted = AXIsProcessTrusted()
     }
 
-    /// Prompt the user to grant Accessibility permission. Opens the system dialog
-    /// the first time; afterward the app appears in System Settings → Accessibility.
     func requestAccessibility() {
         let key = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
-        let granted = AXIsProcessTrustedWithOptions([key: true] as CFDictionary)
-        accessibilityGranted = granted
+        accessibilityGranted = AXIsProcessTrustedWithOptions([key: true] as CFDictionary)
     }
 
-    /// Install the event tap. Requires Accessibility permission.
+    // MARK: — Tap lifecycle
+
     func start() {
-        guard eventTap == nil else { return }
-        guard AXIsProcessTrusted() else {
-            print("ButtonMapper: Accessibility not granted — cannot install tap")
-            accessibilityGranted = false
-            return
-        }
+        guard eventTap == nil, AXIsProcessTrusted() else { return }
 
         let mask = (1 << CGEventType.otherMouseDown.rawValue)
                  | (1 << CGEventType.otherMouseUp.rawValue)
 
         let callback: CGEventTapCallBack = { _, type, event, refcon in
             guard let refcon else { return Unmanaged.passUnretained(event) }
-            let mapper = Unmanaged<ButtonMapper>.fromOpaque(refcon).takeUnretainedValue()
-            return mapper.handle(type: type, event: event)
+            return Unmanaged<ButtonMapper>.fromOpaque(refcon)
+                .takeUnretainedValue()
+                .handle(type: type, event: event)
         }
 
         guard let tap = CGEvent.tapCreate(
@@ -67,7 +101,7 @@ final class ButtonMapper {
             callback: callback,
             userInfo: Unmanaged.passUnretained(self).toOpaque()
         ) else {
-            print("ButtonMapper: CGEvent.tapCreate failed")
+            print("ButtonMapper: tapCreate failed")
             return
         }
 
@@ -78,7 +112,6 @@ final class ButtonMapper {
         eventTap = tap
         runLoopSource = source
         isRunning = true
-        print("ButtonMapper: event tap installed")
     }
 
     func stop() {
@@ -91,11 +124,9 @@ final class ButtonMapper {
         isRunning = false
     }
 
-    // MARK: — Event handling (runs on the main run loop, but isolation-free for the C callback)
+    // MARK: — Event handling (nonisolated: runs in the C callback)
 
     nonisolated private func handle(type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
-        // The system disables the tap if our callback is too slow or on user input
-        // during certain states — re-enable it immediately.
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
             if let tap = eventTap { CGEvent.tapEnable(tap: tap, enable: true) }
             return Unmanaged.passUnretained(event)
@@ -104,11 +135,77 @@ final class ButtonMapper {
         let buttonNumber = Int(event.getIntegerValueField(.mouseEventButtonNumber))
 
         if type == .otherMouseDown {
-            print("ButtonMapper: otherMouseDown buttonNumber=\(buttonNumber)")
             Task { @MainActor in self.lastButtonNumber = buttonNumber }
         }
 
-        // Slice 1: passthrough — observe only, no remapping yet.
-        return Unmanaged.passUnretained(event)
+        // Which action is bound to this button?
+        let action: MouseAction
+        switch buttonNumber {
+        case 4: action = forwardRaw
+        case 3: action = backRaw
+        default: return Unmanaged.passUnretained(event)   // not a button we manage
+        }
+
+        guard action != .passthrough else {
+            return Unmanaged.passUnretained(event)         // leave it alone
+        }
+
+        // Mapped button: suppress the original. Fire the action on press only.
+        if type == .otherMouseDown {
+            let loc = event.location
+            perform(action, at: loc)
+        }
+        return nil   // swallow both down and up of the original event
+    }
+
+    nonisolated private func perform(_ action: MouseAction, at loc: CGPoint) {
+        switch action {
+        case .leftClick:   postMouseClick(.left,  at: loc)
+        case .rightClick:  postMouseClick(.right, at: loc)
+        case .middleClick: postMouseClick(.center, at: loc)
+        case .copy:           postKey(0x08, flags: .maskCommand)   // C
+        case .paste:          postKey(0x09, flags: .maskCommand)   // V
+        case .missionControl: postKey(0x7E, flags: .maskControl)   // Up arrow
+        case .disabled, .passthrough: break
+        }
+    }
+
+    nonisolated private func postMouseClick(_ button: CGMouseButton, at loc: CGPoint) {
+        let (down, up): (CGEventType, CGEventType)
+        switch button {
+        case .left:   (down, up) = (.leftMouseDown, .leftMouseUp)
+        case .right:  (down, up) = (.rightMouseDown, .rightMouseUp)
+        default:      (down, up) = (.otherMouseDown, .otherMouseUp)
+        }
+        CGEvent(mouseEventSource: eventSource, mouseType: down,
+                mouseCursorPosition: loc, mouseButton: button)?.post(tap: .cghidEventTap)
+        CGEvent(mouseEventSource: eventSource, mouseType: up,
+                mouseCursorPosition: loc, mouseButton: button)?.post(tap: .cghidEventTap)
+    }
+
+    nonisolated private func postKey(_ keyCode: CGKeyCode, flags: CGEventFlags) {
+        let down = CGEvent(keyboardEventSource: eventSource, virtualKey: keyCode, keyDown: true)
+        down?.flags = flags
+        down?.post(tap: .cghidEventTap)
+        let up = CGEvent(keyboardEventSource: eventSource, virtualKey: keyCode, keyDown: false)
+        up?.flags = flags
+        up?.post(tap: .cghidEventTap)
+    }
+
+    // MARK: — Persistence
+
+    private func load() {
+        let d = UserDefaults.standard
+        if let f = d.string(forKey: "forwardAction"), let a = MouseAction(rawValue: f) {
+            forwardAction = a
+        }
+        if let b = d.string(forKey: "backAction"), let a = MouseAction(rawValue: b) {
+            backAction = a
+        }
+    }
+
+    private func save() {
+        UserDefaults.standard.set(forwardAction.rawValue, forKey: "forwardAction")
+        UserDefaults.standard.set(backAction.rawValue, forKey: "backAction")
     }
 }

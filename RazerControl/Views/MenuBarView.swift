@@ -9,32 +9,32 @@ struct MenuBarView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             header
-            sectionDivider
-            DPIView()
-                .environment(controller)
-            sectionDivider
-            LightingView()
-                .environment(controller)
-            sectionDivider
-            ButtonsView()
-                .environment(buttonMapper)
-            sectionDivider
+            Divider()
+            DPIView().environment(controller)
+            Divider()
+            LightingView().environment(controller)
+            Divider()
+            ButtonsView().environment(buttonMapper)
+            Divider()
             footer
         }
-        .frame(width: 300)
+        .frame(width: UI.popoverWidth)
         .onAppear {
             launchAtLogin = SMAppService.mainApp.status == .enabled
             buttonMapper.refreshAccessibility()
-            if buttonMapper.accessibilityGranted {
-                buttonMapper.start()
-            }
+            if buttonMapper.accessibilityGranted { buttonMapper.start() }
         }
     }
 
     // MARK: — Header
 
     private var header: some View {
-        HStack(alignment: .center, spacing: 10) {
+        HStack(spacing: 11) {
+            Image(systemName: "computermouse.fill")
+                .font(.title2)
+                .foregroundStyle(controller.isConnected ? .primary : .secondary)
+                .frame(width: 28)
+
             VStack(alignment: .leading, spacing: 2) {
                 Text("DeathAdder V2")
                     .font(.headline)
@@ -43,8 +43,8 @@ struct MenuBarView: View {
             Spacer()
             statusDot
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 11)
+        .padding(.horizontal, UI.hPad)
+        .padding(.vertical, UI.vPad)
     }
 
     @ViewBuilder
@@ -59,22 +59,25 @@ struct MenuBarView: View {
                 Text("Input Monitoring required")
                     .font(.caption)
                     .foregroundStyle(.orange)
-                Button("Open Privacy Settings…") {
-                    NSWorkspace.shared.open(
-                        URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent")!
-                    )
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 6) {
+                    Button("Open Settings…") {
+                        NSWorkspace.shared.open(
+                            URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent")!
+                        )
+                    }
+                    .controlSize(.mini)
+                    Button("Reconnect") { controller.reconnect() }
+                        .controlSize(.mini)
                 }
-                .font(.caption)
-                .buttonStyle(.plain)
-                .foregroundStyle(.orange)
-                reconnectButton
             }
         } else {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Mouse not connected")
+            HStack(spacing: 6) {
+                Text("Not connected")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                reconnectButton
+                Button("Reconnect") { controller.reconnect() }
+                    .controlSize(.mini)
             }
         }
     }
@@ -83,50 +86,44 @@ struct MenuBarView: View {
         Circle()
             .fill(controller.isConnected ? Color.green : Color.red)
             .frame(width: 8, height: 8)
-    }
-
-    private var reconnectButton: some View {
-        Button("Reconnect") {
-            controller.reconnect()
-        }
-        .buttonStyle(.bordered)
-        .controlSize(.mini)
+            .shadow(color: (controller.isConnected ? Color.green : Color.red).opacity(0.6),
+                    radius: 3)
     }
 
     // MARK: — Footer
 
     private var footer: some View {
         VStack(spacing: 0) {
-            Toggle("Launch at Login", isOn: $launchAtLogin)
-                .onChange(of: launchAtLogin) { _, enabled in
-                    do {
-                        if enabled {
-                            try SMAppService.mainApp.register()
-                        } else {
-                            try SMAppService.mainApp.unregister()
-                        }
-                    } catch {
-                        print("RazerControl: SMAppService error — \(error)")
-                        launchAtLogin = !enabled
-                    }
+            Toggle(isOn: $launchAtLogin) {
+                Label("Launch at Login", systemImage: "power")
+                    .font(.callout)
+            }
+            .toggleStyle(.switch)
+            .controlSize(.mini)
+            .onChange(of: launchAtLogin) { _, enabled in
+                do {
+                    if enabled { try SMAppService.mainApp.register() }
+                    else { try SMAppService.mainApp.unregister() }
+                } catch {
+                    print("RazerControl: SMAppService error — \(error)")
+                    launchAtLogin = !enabled
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 7)
+            }
+            .padding(.horizontal, UI.hPad)
+            .padding(.vertical, 8)
 
             Divider()
 
-            Button("Quit RazerControl") {
+            Button {
                 NSApplication.shared.terminate(nil)
+            } label: {
+                Label("Quit RazerControl", systemImage: "xmark.circle")
+                    .font(.callout)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 7)
+            .buttonStyle(.plain)
+            .padding(.horizontal, UI.hPad)
+            .padding(.vertical, 8)
         }
-    }
-
-    // MARK: — Helpers
-
-    private var sectionDivider: some View {
-        Divider().padding(.horizontal, 0)
     }
 }
