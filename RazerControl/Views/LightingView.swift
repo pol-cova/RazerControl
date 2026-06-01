@@ -6,46 +6,50 @@ struct LightingView: View {
 
     var body: some View {
         @Bindable var c = controller
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
             Text("Lighting")
                 .font(.subheadline)
                 .fontWeight(.medium)
 
-            zoneRow(
-                label: "Logo",
-                color: $c.logoColor,
-                onCommit: { controller.applyColor(zone: .logo) }
-            )
-            zoneRow(
-                label: "Scroll Wheel",
-                color: $c.scrollColor,
-                onCommit: { controller.applyColor(zone: .scroll) }
-            )
+            HStack(spacing: 8) {
+                colorCard(label: "Logo",   color: $c.logoColor,   zone: .logo)
+                colorCard(label: "Scroll", color: $c.scrollColor, zone: .scroll)
+            }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
     }
 
-    private func zoneRow(
+    private func colorCard(
         label: String,
         color: Binding<Color>,
-        onCommit: @escaping () -> Void
+        zone: RGBZone
     ) -> some View {
-        HStack(spacing: 8) {
-            // Filled circle showing the current color at a glance
-            Circle()
-                .fill(color.wrappedValue)
-                .frame(width: 14, height: 14)
-                .overlay(Circle().stroke(Color.primary.opacity(0.15), lineWidth: 0.5))
-
+        VStack(alignment: .leading, spacing: 6) {
             Text(label)
-                .foregroundStyle(.primary)
+                .font(.caption)
+                .fontWeight(.medium)
+                .foregroundStyle(.secondary)
 
-            Spacer()
-
+            // ColorPicker well — system control, opens NSColorPanel
             ColorPicker("", selection: color, supportsOpacity: false)
                 .labelsHidden()
-                .onChange(of: color.wrappedValue) { _, _ in onCommit() }
+                .scaleEffect(1.2)   // slightly larger tap target
+                .frame(height: 26)
+                .onChange(of: color.wrappedValue) { _, _ in
+                    controller.applyColor(zone: zone)
+                }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(10)
+        // Card tint adapts to the current zone color
+        .background(
+            RoundedRectangle(cornerRadius: 8)
+                .fill(color.wrappedValue.opacity(0.18))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 8)
+                .stroke(color.wrappedValue.opacity(0.35), lineWidth: 1)
+        )
     }
 }

@@ -9,6 +9,7 @@ struct RazerControlApp: App {
             MenuBarView()
                 .environment(controller)
         }
+        .menuBarExtraStyle(.window)
     }
 
 
