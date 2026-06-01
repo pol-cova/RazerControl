@@ -6,32 +6,46 @@ struct LightingView: View {
 
     var body: some View {
         @Bindable var c = controller
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 10) {
             Text("Lighting")
                 .font(.subheadline)
                 .fontWeight(.medium)
-            HStack {
-                Text("Logo")
-                    .foregroundStyle(.secondary)
-                Spacer()
-                ColorPicker("", selection: $c.logoColor, supportsOpacity: false)
-                    .labelsHidden()
-                    .onChange(of: c.logoColor) { _, _ in
-                        controller.applyColor(zone: .logo)
-                    }
-            }
-            HStack {
-                Text("Scroll Wheel")
-                    .foregroundStyle(.secondary)
-                Spacer()
-                ColorPicker("", selection: $c.scrollColor, supportsOpacity: false)
-                    .labelsHidden()
-                    .onChange(of: c.scrollColor) { _, _ in
-                        controller.applyColor(zone: .scroll)
-                    }
-            }
+
+            zoneRow(
+                label: "Logo",
+                color: $c.logoColor,
+                onCommit: { controller.applyColor(zone: .logo) }
+            )
+            zoneRow(
+                label: "Scroll Wheel",
+                color: $c.scrollColor,
+                onCommit: { controller.applyColor(zone: .scroll) }
+            )
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 8)
+        .padding(.vertical, 10)
+    }
+
+    private func zoneRow(
+        label: String,
+        color: Binding<Color>,
+        onCommit: @escaping () -> Void
+    ) -> some View {
+        HStack(spacing: 8) {
+            // Filled circle showing the current color at a glance
+            Circle()
+                .fill(color.wrappedValue)
+                .frame(width: 14, height: 14)
+                .overlay(Circle().stroke(Color.primary.opacity(0.15), lineWidth: 0.5))
+
+            Text(label)
+                .foregroundStyle(.primary)
+
+            Spacer()
+
+            ColorPicker("", selection: color, supportsOpacity: false)
+                .labelsHidden()
+                .onChange(of: color.wrappedValue) { _, _ in onCommit() }
+        }
     }
 }

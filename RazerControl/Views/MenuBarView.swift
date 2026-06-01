@@ -3,24 +3,19 @@ import ServiceManagement
 
 struct MenuBarView: View {
     @Environment(DeviceController.self) private var controller
-
-    // Cached once on appear and after each toggle — avoids calling
-    // SMAppService.mainApp.status on every SwiftUI render, which causes
-    // repeated "Unable to obtain a task name port right" kernel warnings.
     @State private var launchAtLogin = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             header
-            Divider()
+            sectionDivider
             DPIView()
                 .environment(controller)
-            Divider()
+            sectionDivider
             LightingView()
                 .environment(controller)
-            Divider()
-            launchAtLoginToggle
-            quitButton
+            sectionDivider
+            footer
         }
         .frame(width: 280)
         .onAppear {
@@ -28,43 +23,58 @@ struct MenuBarView: View {
         }
     }
 
+    // MARK: — Header
+
     private var header: some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Razer DeathAdder V2")
+        HStack(alignment: .center, spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("DeathAdder V2")
                     .font(.headline)
-                if controller.isConnected {
-                    if controller.firmware.isEmpty {
-                        Text("Connected")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    } else {
-                        Text("Firmware \(controller.firmware)")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                } else if controller.permissionDenied {
-                    Text("Enable Input Monitoring in System Settings → Privacy & Security")
-                        .font(.caption)
-                        .foregroundStyle(.orange)
-                        .fixedSize(horizontal: false, vertical: true)
-                    reconnectButton
-                } else {
-                    Text("Mouse not found — plug in the DeathAdder V2")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    reconnectButton
-                }
+                statusLine
             }
             Spacer()
-            Circle()
-                .fill(controller.isConnected ? Color.green : Color.red)
-                .frame(width: 8, height: 8)
-                .padding(.top, 4)
+            statusDot
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 11)
+    }
+
+    @ViewBuilder
+    private var statusLine: some View {
+        if controller.isConnected {
+            let fw = controller.firmware
+            Text(fw.isEmpty ? "Connected" : "Connected · v\(fw)")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        } else if controller.permissionDenied {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Input Monitoring required")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                Button("Open Privacy Settings…") {
+                    NSWorkspace.shared.open(
+                        URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent")!
+                    )
+                }
+                .font(.caption)
+                .buttonStyle(.plain)
+                .foregroundStyle(.orange)
+                reconnectButton
+            }
+        } else {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Mouse not connected")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                reconnectButton
+            }
+        }
+    }
+
+    private var statusDot: some View {
+        Circle()
+            .fill(controller.isConnected ? Color.green : Color.red)
+            .frame(width: 8, height: 8)
     }
 
     private var reconnectButton: some View {
@@ -72,34 +82,43 @@ struct MenuBarView: View {
             controller.reconnect()
         }
         .buttonStyle(.bordered)
-        .controlSize(.small)
-        .padding(.top, 2)
+        .controlSize(.mini)
     }
 
-    private var launchAtLoginToggle: some View {
-        Toggle("Launch at Login", isOn: $launchAtLogin)
-            .onChange(of: launchAtLogin) { _, enabled in
-                do {
-                    if enabled {
-                        try SMAppService.mainApp.register()
-                    } else {
-                        try SMAppService.mainApp.unregister()
+    // MARK: — Footer
+
+    private var footer: some View {
+        VStack(spacing: 0) {
+            Toggle("Launch at Login", isOn: $launchAtLogin)
+                .onChange(of: launchAtLogin) { _, enabled in
+                    do {
+                        if enabled {
+                            try SMAppService.mainApp.register()
+                        } else {
+                            try SMAppService.mainApp.unregister()
+                        }
+                    } catch {
+                        print("RazerControl: SMAppService error — \(error)")
+                        launchAtLogin = !enabled
                     }
-                } catch {
-                    print("RazerControl: SMAppService error — \(error)")
-                    // Roll back the toggle if the operation failed
-                    launchAtLogin = !enabled
                 }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 7)
+
+            Divider()
+
+            Button("Quit RazerControl") {
+                NSApplication.shared.terminate(nil)
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 7)
+        }
     }
 
-    private var quitButton: some View {
-        Button("Quit RazerControl") {
-            NSApplication.shared.terminate(nil)
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 6)
+    // MARK: — Helpers
+
+    private var sectionDivider: some View {
+        Divider().padding(.horizontal, 0)
     }
 }
