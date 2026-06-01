@@ -1,27 +1,24 @@
 import Testing
 @testable import RazerKit
 
-// These tests verify the report shape that each command builds — they do NOT
-// require connected hardware. Hardware verification is done manually (CHECKPOINT 2).
+// Tests call Device's static report-builder functions directly.
+// This verifies the actual bytes each command sends — no hardware required.
 
 @Suite("Commands — report shapes") struct CommandsTests {
 
-    @Test("setDPI builds correct report shape for 800 DPI")
-    func setDPIReport800() {
-        var r = Report()
-        r.commandClass = 0x04
-        r.commandID    = 0x05
-        r.dataSize     = 0x07
-        let dpi = UInt16(800)
-        r.arguments[0] = 0x00
-        r.arguments[1] = UInt8(dpi >> 8)
-        r.arguments[2] = UInt8(dpi & 0xFF)
-        r.arguments[3] = UInt8(dpi >> 8)
-        r.arguments[4] = UInt8(dpi & 0xFF)
-        let buf = r.bytes
-        #expect(buf[6]  == 0x04)   // commandClass
-        #expect(buf[7]  == 0x05)   // commandID
-        #expect(buf[5]  == 0x07)   // dataSize
+    // MARK: — DPI
+
+    @Test("dpiReport: commandClass=0x04, commandID=0x05, dataSize=0x07")
+    func dpiReportHeader() {
+        let buf = Device.dpiReport(800).bytes
+        #expect(buf[6] == 0x04)
+        #expect(buf[7] == 0x05)
+        #expect(buf[5] == 0x07)
+    }
+
+    @Test("dpiReport: 800 DPI encodes to 0x03 0x20 for X and Y")
+    func dpiReport800() {
+        let buf = Device.dpiReport(800).bytes
         #expect(buf[8]  == 0x00)   // stage
         #expect(buf[9]  == 0x03)   // X hi (800 = 0x0320)
         #expect(buf[10] == 0x20)   // X lo
@@ -29,62 +26,69 @@ import Testing
         #expect(buf[12] == 0x20)   // Y lo
     }
 
-    @Test("setDPI encodes 20000 DPI correctly")
-    func setDPIReport20000() {
-        let dpi = UInt16(20000)  // 0x4E20
-        var r = Report()
-        r.commandClass = 0x04
-        r.commandID    = 0x05
-        r.dataSize     = 0x07
-        r.arguments[1] = UInt8(dpi >> 8)
-        r.arguments[2] = UInt8(dpi & 0xFF)
-        r.arguments[3] = UInt8(dpi >> 8)
-        r.arguments[4] = UInt8(dpi & 0xFF)
-        let buf = r.bytes
+    @Test("dpiReport: 20000 DPI encodes to 0x4E 0x20")
+    func dpiReport20000() {
+        let buf = Device.dpiReport(20000).bytes
         #expect(buf[9]  == 0x4E)
         #expect(buf[10] == 0x20)
     }
 
-    @Test("getFirmware uses command class 0x00 and id 0x81")
-    func getFirmwareReport() {
-        var r = Report()
-        r.commandClass = 0x00
-        r.commandID    = 0x81
-        r.dataSize     = 0x02
-        let buf = r.bytes
+    // MARK: — Firmware
+
+    @Test("firmwareReport: commandClass=0x00, commandID=0x81, dataSize=0x02")
+    func firmwareReportHeader() {
+        let buf = Device.firmwareReport().bytes
         #expect(buf[6] == 0x00)
         #expect(buf[7] == 0x81)
         #expect(buf[5] == 0x02)
     }
 
-    @Test("setStaticColor builds correct report for logo zone")
-    func setStaticColorLogoReport() {
-        var r = Report()
-        r.commandClass = 0x03
-        r.commandID    = 0x03
-        r.dataSize     = 0x08
-        r.arguments[0] = 0x01             // effect: static
-        r.arguments[1] = RGBZone.logo.rawValue  // zone: 0x04
-        r.arguments[2] = 0x01             // count
-        r.arguments[3] = 255              // r
-        r.arguments[4] = 0                // g
-        r.arguments[5] = 0                // b
-        let buf = r.bytes
-        #expect(buf[6]  == 0x03)   // commandClass
-        #expect(buf[7]  == 0x03)   // commandID
-        #expect(buf[8]  == 0x01)   // effect
-        #expect(buf[9]  == 0x04)   // zone = logo
-        #expect(buf[10] == 0x01)   // count
-        #expect(buf[11] == 255)    // r
-        #expect(buf[12] == 0)      // g
-        #expect(buf[13] == 0)      // b
+    // MARK: — Static color
+    //
+    // Verified against openrazer razerchromacommon.c:
+    // razer_chroma_extended_matrix_effect_static (USB_DEVICE_ID_RAZER_DEATHADDER_V2)
+    //
+    // Reference bytes (logo, red=0xFF0000):
+    //   dataSize=09 class=0F id=02
+    //   args: 01 04 01 00 00 01 FF 00 00
+    //          VS LED eff  -  -  1  R  G  B
+
+    @Test("staticColorReport: commandClass=0x0F, commandID=0x02, dataSize=0x09")
+    func staticColorReportHeader() {
+        let buf = Device.staticColorReport((r: 255, g: 0, b: 0), zone: .logo).bytes
+        #expect(buf[6] == 0x0F)   // commandClass
+        #expect(buf[7] == 0x02)   // commandID
+        #expect(buf[5] == 0x09)   // dataSize
     }
 
-    @Test("setStaticColor uses scroll zone 0x01")
-    func setStaticColorScrollZone() {
-        var r = Report()
-        r.arguments[1] = RGBZone.scroll.rawValue
-        let buf = r.bytes
-        #expect(buf[9] == 0x01)
+    @Test("staticColorReport: logo zone argument layout matches openrazer reference")
+    func staticColorLogoRed() {
+        let buf = Device.staticColorReport((r: 0xFF, g: 0x00, b: 0x00), zone: .logo).bytes
+        #expect(buf[8]  == 0x01)   // args[0] VARSTORE
+        #expect(buf[9]  == 0x04)   // args[1] LOGO_LED
+        #expect(buf[10] == 0x01)   // args[2] static effect
+        #expect(buf[11] == 0x00)   // args[3] padding
+        #expect(buf[12] == 0x00)   // args[4] padding
+        #expect(buf[13] == 0x01)   // args[5] fixed 0x01
+        #expect(buf[14] == 0xFF)   // args[6] r
+        #expect(buf[15] == 0x00)   // args[7] g
+        #expect(buf[16] == 0x00)   // args[8] b
+    }
+
+    @Test("staticColorReport: scroll zone uses SCROLL_WHEEL_LED = 0x01")
+    func staticColorScrollGreen() {
+        let buf = Device.staticColorReport((r: 0x00, g: 0xFF, b: 0x00), zone: .scroll).bytes
+        #expect(buf[9]  == 0x01)   // SCROLL_WHEEL_LED
+        #expect(buf[14] == 0x00)   // r
+        #expect(buf[15] == 0xFF)   // g
+        #expect(buf[16] == 0x00)   // b
+    }
+
+    @Test("staticColorReport: white (255,255,255) encodes all channels correctly")
+    func staticColorWhite() {
+        let buf = Device.staticColorReport((r: 0xFF, g: 0xFF, b: 0xFF), zone: .logo).bytes
+        #expect(buf[14] == 0xFF)
+        #expect(buf[15] == 0xFF)
+        #expect(buf[16] == 0xFF)
     }
 }
