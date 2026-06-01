@@ -11,7 +11,5 @@ struct RazerControlApp: App {
         }
     }
 
-    init() {
-        NSApp.setActivationPolicy(.accessory)
-    }
+
 }

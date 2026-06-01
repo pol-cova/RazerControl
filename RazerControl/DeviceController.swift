@@ -8,6 +8,7 @@ final class DeviceController {
     var scrollColor: Color = .red
     var firmware: String = ""
     var isConnected: Bool = false
+    var permissionDenied: Bool = false
 
     private let device = Device()
 
@@ -16,9 +17,11 @@ final class DeviceController {
             try device.connect()
             isConnected = true
             firmware = (try? device.getFirmware()) ?? ""
+        } catch DeviceError.permissionDenied {
+            print("RazerControl: Input Monitoring permission denied")
+            permissionDenied = true
         } catch {
             print("RazerControl: device not found — \(error)")
-            isConnected = false
         }
     }
 

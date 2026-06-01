@@ -7,6 +7,7 @@ public enum DeviceError: Error {
     case openFailed
     case sendFailed
     case receiveFailed
+    case permissionDenied
 }
 
 public enum RGBZone: UInt8 {
@@ -20,6 +21,16 @@ public final class Device {
     public init() {}
 
     public func connect() throws {
+        // IOHIDDeviceOpen for mouse/keyboard devices requires Input Monitoring permission.
+        // This triggers the system permission dialog if the user hasn't decided yet.
+        // If denied, TCC blocks IOHIDDeviceOpen silently — surface a useful error instead.
+        let access = IOHIDCheckAccess(kIOHIDRequestTypeListenEvent)
+        if access == kIOHIDAccessTypeUnknown {
+            IOHIDRequestAccess(kIOHIDRequestTypeListenEvent)
+        } else if access == kIOHIDAccessTypeDenied {
+            throw DeviceError.permissionDenied
+        }
+
         let manager = IOHIDManagerCreate(kCFAllocatorDefault, IOOptionBits(kIOHIDOptionsTypeNone))
 
         IOHIDManagerSetDeviceMatching(manager, [

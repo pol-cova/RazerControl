@@ -29,8 +29,12 @@ struct MenuBarView: View {
                     Text("Firmware \(controller.firmware)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                } else if controller.permissionDenied {
+                    Text("Permission denied — enable in System Settings → Privacy → Input Monitoring")
+                        .font(.caption)
+                        .foregroundStyle(.orange)
                 } else {
-                    Text("Not connected")
+                    Text("Mouse not found — plug in the DeathAdder V2")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }

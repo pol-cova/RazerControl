@@ -100,13 +100,13 @@
 			);
 			mainGroup = C98100BE2FCD591E00D3A7C4;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C98100E12FCD591E00D3A7C4 /* XCLocalSwiftPackageReference "RazerKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C98100C82FCD591E00D3A7C4 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
-			packageReferences = (
-				C98100E12FCD591E00D3A7C4 /* XCLocalSwiftPackageReference "RazerKit" */,
-			);
 			targets = (
 				C98100C62FCD591E00D3A7C4 /* RazerControl */,
 			);
@@ -266,9 +266,10 @@
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSInputMonitoringUsageDescription = "RazerControl needs access to send DPI and lighting commands to your Razer mouse.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -298,9 +299,10 @@
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSInputMonitoringUsageDescription = "RazerControl needs access to send DPI and lighting commands to your Razer mouse.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -355,7 +357,6 @@
 			productName = RazerKit;
 		};
 /* End XCSwiftPackageProductDependency section */
-
 	};
 	rootObject = C98100BF2FCD591E00D3A7C4 /* Project object */;
 }
