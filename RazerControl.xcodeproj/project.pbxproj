@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		C98100E32FCD591E00D3A7C4 /* RazerKit in Frameworks */ = {isa = PBXBuildFile; productRef = C98100E22FCD591E00D3A7C4 /* RazerKit */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		C98100C72FCD591E00D3A7C4 /* RazerControl.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RazerControl.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +27,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C98100E32FCD591E00D3A7C4 /* RazerKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +70,7 @@
 			);
 			name = RazerControl;
 			packageProductDependencies = (
+				C98100E22FCD591E00D3A7C4 /* RazerKit */,
 			);
 			productName = RazerControl;
 			productReference = C98100C72FCD591E00D3A7C4 /* RazerControl.app */;
@@ -98,6 +104,9 @@
 			productRefGroup = C98100C82FCD591E00D3A7C4 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
+			packageReferences = (
+				C98100E12FCD591E00D3A7C4 /* XCLocalSwiftPackageReference "RazerKit" */,
+			);
 			targets = (
 				C98100C62FCD591E00D3A7C4 /* RazerControl */,
 			);
@@ -331,6 +340,22 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		C98100E12FCD591E00D3A7C4 /* XCLocalSwiftPackageReference "RazerKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = RazerKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C98100E22FCD591E00D3A7C4 /* RazerKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C98100E12FCD591E00D3A7C4 /* XCLocalSwiftPackageReference "RazerKit" */;
+			productName = RazerKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+
 	};
 	rootObject = C98100BF2FCD591E00D3A7C4 /* Project object */;
 }
