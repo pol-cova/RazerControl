@@ -13,6 +13,13 @@ final class DeviceController {
     private let device = Device()
 
     init() {
+        reconnect()
+    }
+
+    func reconnect() {
+        isConnected = false
+        permissionDenied = false
+        device.disconnect()
         do {
             try device.connect()
             isConnected = true
