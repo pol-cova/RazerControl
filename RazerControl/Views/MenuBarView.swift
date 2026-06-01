@@ -3,6 +3,7 @@ import ServiceManagement
 
 struct MenuBarView: View {
     @Environment(DeviceController.self) private var controller
+    @Environment(ButtonMapper.self) private var buttonMapper
     @State private var launchAtLogin = false
 
     var body: some View {
@@ -15,11 +16,18 @@ struct MenuBarView: View {
             LightingView()
                 .environment(controller)
             sectionDivider
+            ButtonsView()
+                .environment(buttonMapper)
+            sectionDivider
             footer
         }
         .frame(width: 300)
         .onAppear {
             launchAtLogin = SMAppService.mainApp.status == .enabled
+            buttonMapper.refreshAccessibility()
+            if buttonMapper.accessibilityGranted {
+                buttonMapper.start()
+            }
         }
     }
 
