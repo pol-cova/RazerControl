@@ -1,0 +1,602 @@
+{
+  "builtTestProducts" : [
+    {
+      "binaryPath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.xctest/Contents/MacOS/RazerKitPackageTests",
+      "packagePath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit",
+      "productName" : "RazerKitPackageTests"
+    }
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.RazerKit-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKit.build/sources",
+      "importPath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/Sources/RazerKit/Report.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKit.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "RazerKit",
+      "moduleOutputPath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/Modules/RazerKit.swiftmodule",
+      "objects" : [
+        "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKit.build/Report.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx13.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j10",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKit.build/include/RazerKit-Swift.h",
+        "-swift-version",
+        "5",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "razerkit"
+      ],
+      "outputFileMapPath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKit.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKit.build/Report.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/Modules/RazerKit.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/Sources/RazerKit/Report.swift"
+      ],
+      "tempsPath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKit.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.RazerKitPackageTests-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.build/sources",
+      "importPath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.derived/runner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/Modules/RazerKitTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "RazerKitPackageTests",
+      "moduleOutputPath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/Modules/RazerKitPackageTests.swiftmodule",
+      "objects" : [
+        "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.build/runner.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx13.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j10",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.build/include/RazerKitPackageTests-Swift.h",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "razerkit"
+      ],
+      "outputFileMapPath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/Modules/RazerKitPackageTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.derived/runner.swift"
+      ],
+      "tempsPath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.RazerKitTests-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitTests.build/sources",
+      "importPath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/Tests/RazerKitTests/ReportTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/Modules/RazerKit.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "RazerKitTests",
+      "moduleOutputPath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/Modules/RazerKitTests.swiftmodule",
+      "objects" : [
+        "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitTests.build/ReportTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j10",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "5",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "razerkit"
+      ],
+      "outputFileMapPath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitTests.build/ReportTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/Modules/RazerKitTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/Tests/RazerKitTests/ReportTests.swift"
+      ],
+      "tempsPath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitTests.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "RazerKit" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "RazerKit",
+      "-package-name",
+      "razerkit",
+      "-c",
+      "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/Sources/RazerKit/Report.swift",
+      "-I",
+      "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx13.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j10",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKit.build/include/RazerKit-Swift.h",
+      "-swift-version",
+      "5",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "razerkit",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "RazerKitPackageTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "RazerKitPackageTests",
+      "-package-name",
+      "razerkit",
+      "-c",
+      "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.derived/runner.swift",
+      "-I",
+      "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx13.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j10",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.build/include/RazerKitPackageTests-Swift.h",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "razerkit",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "RazerKitTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "RazerKitTests",
+      "-package-name",
+      "razerkit",
+      "-c",
+      "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/Tests/RazerKitTests/ReportTests.swift",
+      "-I",
+      "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j10",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "5",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "razerkit",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "RazerKit" : [
+
+    ],
+    "RazerKitPackageTests" : [
+      "RazerKitTests",
+      "RazerKit"
+    ],
+    "RazerKitTests" : [
+      "RazerKit"
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+    "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.derived/runner.swift" : {
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.derived/runner.swift"
+        }
+      ]
+    }
+  },
+  "traitConfiguration" : {
+    "default" : {
+
+    }
+  },
+  "writeCommands" : {
+    "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKit.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/Sources/RazerKit/Report.swift"
+        }
+      ],
+      "outputFilePath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKit.build/sources"
+    },
+    "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.derived/runner.swift"
+        }
+      ],
+      "outputFilePath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.build/sources"
+    },
+    "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKit.build/Report.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitTests.build/ReportTests.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitPackageTests.product/Objects.LinkFileList"
+    },
+    "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/Tests/RazerKitTests/ReportTests.swift"
+        }
+      ],
+      "outputFilePath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/RazerKitTests.build/sources"
+    },
+    "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Volumes/DevData/paulcontre-apps/RazerControl/RazerKit/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+    }
+  }
+}
