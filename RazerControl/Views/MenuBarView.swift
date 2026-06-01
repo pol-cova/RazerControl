@@ -19,6 +19,13 @@ struct MenuBarView: View {
             footer
         }
         .frame(width: UI.popoverWidth)
+        // Report a stable ideal height to the AppKit hosting view so toggling
+        // Sync / effect (which add/remove rows) doesn't trigger re-entrant
+        // layout ("layoutSubtreeIfNeeded while already laying out").
+        .fixedSize(horizontal: false, vertical: true)
+        .animation(nil, value: controller.syncZones)
+        .animation(nil, value: controller.logoEffect)
+        .animation(nil, value: controller.scrollEffect)
         .onAppear {
             launchAtLogin = SMAppService.mainApp.status == .enabled
             buttonMapper.refreshAccessibility()
