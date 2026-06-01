@@ -24,6 +24,11 @@ final class DeviceController {
             try device.connect()
             isConnected = true
             firmware = (try? device.getFirmware()) ?? ""
+            // Sync current UI state → device immediately on connect so the
+            // mouse reflects the app's values without requiring a manual change.
+            applyDPI()
+            applyColor(zone: .logo)
+            applyColor(zone: .scroll)
         } catch DeviceError.permissionDenied {
             print("RazerControl: Input Monitoring permission denied")
             permissionDenied = true
