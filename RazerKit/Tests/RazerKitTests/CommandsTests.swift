@@ -33,6 +33,15 @@ import Testing
         #expect(buf[10] == 0x20)
     }
 
+    @Test("getDPIReport: commandClass=0x04, commandID=0x85, dataSize=0x07")
+    func getDPIReportHeader() {
+        let buf = Device.getDPIReport().bytes
+        #expect(buf[6] == 0x04)
+        #expect(buf[7] == 0x85)
+        #expect(buf[5] == 0x07)
+        #expect(buf[8] == 0x00)   // NOSTORE
+    }
+
     // MARK: — Firmware
 
     @Test("firmwareReport: commandClass=0x00, commandID=0x81, dataSize=0x02")

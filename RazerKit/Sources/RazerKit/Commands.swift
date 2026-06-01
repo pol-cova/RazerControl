@@ -13,6 +13,17 @@ public extension Device {
         return r
     }
 
+    /// Builds the DPI-read report. Used by getDPI().
+    /// openrazer: razer_chroma_misc_get_dpi_xy(NOSTORE) → class 0x04, id 0x85, size 0x07
+    static func getDPIReport() -> Report {
+        var r = Report()
+        r.commandClass = 0x04
+        r.commandID    = 0x85
+        r.dataSize     = 0x07
+        r.arguments[0] = 0x00   // NOSTORE
+        return r
+    }
+
     /// Builds a DPI-set report. Used by setDPI(_:).
     /// DPI is raw (not divided by 100). 800 DPI → hi=0x03, lo=0x20.
     static func dpiReport(_ dpi: Int) -> Report {
@@ -72,6 +83,13 @@ public extension Device {
 
     func setDPI(_ dpi: Int) throws {
         try send(Device.dpiReport(dpi))
+    }
+
+    /// Reads the device's current X-axis DPI. Response layout:
+    /// args[0]=varstore, args[1..2]=dpi_x (big-endian), args[3..4]=dpi_y.
+    func getDPI() throws -> Int {
+        let resp = try request(Device.getDPIReport())
+        return (Int(resp[9]) << 8) | Int(resp[10])
     }
 
     /// Fire-and-forget — no response read required for lighting commands.
