@@ -1,4 +1,13 @@
+<p align="center">
+  <img src="docs/icon.png" alt="RazerControl icon" width="128">
+</p>
+
 # RazerControl
+
+![Platform](https://img.shields.io/badge/platform-macOS-blue)
+![Swift](https://img.shields.io/badge/swift-5.10-orange)
+![License](https://img.shields.io/github/license/pol-cova/RazerControl)
+![Unofficial](https://img.shields.io/badge/Razer-unofficial-red)
 
 A lightweight macOS menu bar app for controlling a Razer mouse — DPI, RGB
 lighting, and software button remapping — without needing Razer Synapse.
@@ -9,6 +18,10 @@ lighting, and software button remapping — without needing Razer Synapse.
 > to the device using its raw USB HID protocol (reverse-engineered with
 > reference to the [OpenRazer](https://github.com/openrazer/openrazer)
 > project) and is provided as-is, with no warranty. Use at your own risk.
+
+<p align="center">
+  <img src="docs/screenshot.png" alt="RazerControl menu bar popover" width="360">
+</p>
 
 ## Features
 
